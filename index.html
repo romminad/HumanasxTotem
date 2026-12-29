@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Humanas — Telar</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="ui.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.11/p5.min.js"></script>
+</head>
+<body>
+  <aside id="panel" class="panel" aria-label="Editar el artwork">
+    <div id="marca" class="marca" aria-label="Humanas"><span>HUMANAS</span></div>
+    <section class="panel-section" aria-label="Movimiento y puntos">
+      <div class="control-row animation-row">
+        <label class="switch-label" for="animacion">Animación
+          <span class="switch"><input id="animacion" type="checkbox"><span class="switch-track"></span></span>
+        </label>
+        <button id="reiniciar" type="button">Reiniciar</button>
+      </div>
+      <div class="control-row element-color-row">
+        <label for="color-elementos">Color de Puntos</label>
+        <select id="color-elementos" data-lock-export>
+          <option value="#000" selected>Negro</option>
+          <option value="#fff">Blanco</option>
+        </select>
+      </div>
+      <label class="range-label" for="cantidad">Cantidad de puntos <output id="cantidad-valor" for="cantidad">10</output></label>
+      <input id="cantidad" type="range" min="2" max="16" value="10" step="1" data-lock-export>
+      <div class="control-row connection-row">
+        <label for="conexiones">Conexiones</label>
+        <select id="conexiones" data-lock-export><option value="pares" selected>Pares</option><option value="centro">Centro</option></select>
+      </div>
+      <label class="range-label" for="velocidad">Velocidad <output id="velocidad-valor" for="velocidad">0.4×</output></label>
+      <input id="velocidad" type="range" min="0.1" max="2" value="0.4" step="0.1" data-lock-export>
+      <div class="control-row action-row">
+        <button id="mover" type="button" aria-pressed="false" data-lock-export>Mover puntos</button>
+        <button id="randomizar" type="button" data-lock-export>Randomizar</button>
+      </div>
+    </section>
+    <section class="panel-section text-fields" aria-label="Textos del artwork">
+      <div id="text-fields-list" class="text-fields-list">
+        <label for="texto-1"><span>Texto p1</span><textarea id="texto-1" rows="2" maxlength="180" autocomplete="off" data-text="0" data-lock-export>TELAR DE SABERES</textarea></label>
+        <label for="texto-2"><span>Texto p2</span><textarea id="texto-2" rows="2" maxlength="180" autocomplete="off" data-text="1" data-lock-export>TELAR DE CAPACIDADES</textarea></label>
+        <label for="texto-3"><span>Texto p3</span><textarea id="texto-3" rows="2" maxlength="180" autocomplete="off" data-text="2" data-lock-export>TELAR DE IDEAS</textarea></label>
+      </div>
+      <div class="text-count-controls" role="group" aria-label="Cantidad de campos de texto">
+        <button id="agregar-texto" class="text-count-button" type="button" aria-label="Agregar campo de texto" aria-controls="text-fields-list" title="Agregar campo de texto" data-lock-export>
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6 2v8"/></svg>
+        </button>
+        <button id="quitar-texto" class="text-count-button" type="button" aria-label="Quitar último campo de texto" aria-controls="text-fields-list" title="Quitar último campo de texto" data-lock-export>
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8"/></svg>
+        </button>
+      </div>
+    </section>
+    <section class="panel-section separated" aria-labelledby="formato-titulo">
+      <h2 id="formato-titulo">Formato</h2>
+      <div class="format-options" role="group" aria-label="Proporción del artwork">
+        <button class="format-option" type="button" data-format="16:9" aria-pressed="true" data-lock-export>16:9</button>
+        <button class="format-option" type="button" data-format="4:5" aria-pressed="false" data-lock-export>4:5</button>
+        <button class="format-option" type="button" data-format="9:16" aria-pressed="false" data-lock-export>9:16</button>
+        <button class="format-option" type="button" data-format="1:1" aria-pressed="false" data-lock-export>1:1</button>
+      </div>
+    </section>
+    <section class="panel-section" aria-labelledby="fondo-titulo">
+      <h2 id="fondo-titulo">Fondo</h2>
+      <div class="background-options">
+        <button id="fondo-gradiente" class="background-preview" type="button" title="Restaurar el degradado original" aria-label="Restaurar el degradado original" data-lock-export></button>
+        <button id="subir-fondo" class="image-upload" type="button" aria-pressed="false" data-lock-export>
+          <img id="fondo-imagen-preview" alt="" hidden>
+          <span class="upload-label">Subir imagen</span>
+        </button>
+        <input id="archivo-fondo" type="file" accept="image/*" hidden>
+      </div>
+    </section>
+    <section class="panel-section separated export-section" aria-labelledby="exportar-titulo">
+      <h2 id="exportar-titulo">Exportar</h2>
+      <label class="export-duration" for="duracion-exportacion">Duración
+        <select id="duracion-exportacion" data-lock-export>
+          <option value="15" selected>15 s</option>
+          <option value="30">30 s</option>
+          <option value="45">45 s</option>
+        </select>
+      </label>
+      <div class="export-options">
+        <button id="exportar-png" type="button" data-lock-export>PNG</button>
+        <button id="exportar-loop" type="button" data-lock-export>Loop 15s</button>
+        <button id="exportar-video" type="button" data-lock-export>Grabación 15s</button>
+      </div>
+      <progress id="progreso-exportacion" max="1" value="0" hidden aria-label="Progreso de exportación"></progress>
+      <button id="cancelar-exportacion" class="cancel-export" type="button" hidden>Cancelar grabación</button>
+      <p id="estado" class="status" role="status" aria-live="polite"></p>
+    </section>
+  </aside>
+  <main id="workspace" class="workspace" aria-label="Vista previa del artwork">
+    <div id="artboard" class="artboard">
+      <canvas id="fondo-canvas" class="background-layer" aria-hidden="true"></canvas>
+      <div id="sketch-container"></div>
+      <canvas id="textos-canvas" class="text-layer" aria-hidden="true"></canvas>
+    </div>
+    <p id="perspectiva-ayuda" class="perspective-hint">Arrastra para cambiar perspectiva</p>
+  </main>
+  <script src="composition.js"></script>
+  <script src="typography.js"></script>
+  <script src="framing.js"></script>
+  <script src="interaction.js"></script>
+  <script src="background.js"></script>
+  <script src="recording.js"></script>
+  <script src="sketch.js"></script>
+  <script src="video.js"></script>
+  <script src="assets/vendor/humana-mp4.min.js"></script>
+  <script src="export.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>

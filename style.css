@@ -1,0 +1,37 @@
+@font-face {
+  font-family: "ABC Areal";
+  src: url("assets/ABCArealMonoTrial-Regular.otf") format("opentype");
+  font-style: normal; font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: "Work Sans";
+  src: url("assets/WorkSans-Regular.ttf") format("truetype");
+  font-style: normal; font-weight: 400; font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --panel-width: clamp(280px, 19.2vw, 410px);
+  --artwork-gradient: linear-gradient(48.37deg, #fcfdf8 -2%, #fcfdf8 4%, #f8f9eb 14%, #c5edef 25.5%, #9ee4f3 33%, #ecbdc3 58%, #ecbdc3 76%, #dec092 98%);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; min-height: 100%; }
+body { background: #000; color: #fff; font-family: "ABC Areal", monospace; }
+[hidden] { display: none !important; }
+.workspace {
+  position: fixed; inset: 0 var(--panel-width) 0 0;
+  padding: 112px 16px 28px 28px; display: flex; flex-direction: column; gap: 10px;
+  align-items: center; justify-content: center; overflow: hidden;
+}
+.artboard { position: relative; flex: none; overflow: hidden; background: var(--artwork-gradient); }
+.perspective-hint { flex: none; margin: 0; color: #aaa; font-size: 11px; line-height: 1.4; text-align: center; }
+.artboard canvas, #sketch-container { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+#sketch-container { z-index: 1; }
+#sketch-container canvas { touch-action: none; }
+.background-layer { z-index: 0; pointer-events: none; }
+.text-layer { z-index: 2; pointer-events: none; }
+.artboard.is-moving { cursor: grab; }
+.artboard.is-dragging { cursor: grabbing; }
+@media (max-width: 760px) {
+  body { display: flex; flex-direction: column-reverse; }
+  .workspace { position: relative; inset: auto; width: 100%; height: 58svh; min-height: 300px; padding: 16px 16px 24px; }
+}
